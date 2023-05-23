@@ -10,9 +10,9 @@ As you search through files you may realize that the API is devided into couple 
 
 * **.statistic**: This package provides statistic system that lets you easily store and manage local player statistics. The root for all statistic is generic `Statistic.java` interface.
 
-* **.world**:This package involves functionalities for manipulating the world and its particular areas.
+* **.world**: This package involves functionalities for manipulating the world and its particular areas.
 
-* **.event**:This package contains all new events provided by this API.
+* **.event**: This package contains all new events provided by this API.
 
 ## Let's begin!
 If you are a programmer willing to learn about how to use this API, see the sidebar and choose what you want to ponder about. There will be also step-by-step tutorial on how to setup a basic game with decent functionalities.
