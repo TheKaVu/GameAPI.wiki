@@ -12,6 +12,8 @@ As you search through files you may realize that the API is devided into couple 
 
 * **.world**:This package involves functionalities for manipulating the world and its particular areas.
 
+* **.event**:This package contains all new events provided by this API.
+
 ## Let's begin!
 If you are a programmer willing to learn about how to use this API, see the sidebar and choose what you want to ponder about. There will be also step-by-step tutorial on how to setup a basic game with decent functionalities.
 
