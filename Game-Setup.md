@@ -51,7 +51,7 @@ GameManager class is the center of this whole API. It collects almost all necess
 
 GameManager field declaration with additional getter:
 ```java
-private static final GameManager gameManager = new GameManager(plugin, gameType);
+private static final GameManager gameManager = new GameManager(this, myGameType);
 
 public static GameManager getGameManager() {
     return gameManager;
