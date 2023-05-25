@@ -1,4 +1,4 @@
-## GameType
+## GameType class
 GameType class defines the basic properties of the game, such as name, minimum and maximum amount of players. Those are specified in the constructor. Although, there are 3 ways to add more properties to this:
 1. Use `GameType.getProperties()` function to get properties where you can add new:
 ```java
@@ -46,7 +46,7 @@ public class MyGameType extends GameType {
 ```
 
 
-## GameManager
+## GameManager class
 GameManager class is the center of this whole API. It collects almost all necessary tools for the full game management. It is fine to store GameManager object in a variable as shown below, although, it is more recomended to store it in a static final field instead. This is because of the concept of GameManager as a *one* and *permament* tool for controlling the whole game. Best practice is to declare it in main plugin class.
 
 GameManager field declaration with additional getter:
