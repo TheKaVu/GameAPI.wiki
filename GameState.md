@@ -5,3 +5,9 @@ GameState object has predefined handler methods that are called on specific acti
 * `onInit()` is called when the state is initialized
 * `tick()` is called every time the time counter increases
 * `onEnd()` is called when the state is terminated
+
+> **Note:** This methods aren't declared abstract thus the override is optional. All three have empty bodies so do nothing.
+
+There is also one other predefined method - `shouldEnd()` which determines if the state should be terminated. It returns `false` by default.
+
+## Usage
