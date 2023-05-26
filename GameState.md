@@ -15,9 +15,20 @@ Best way to declare a game state is to make it a *public static final* field and
 
 GameState anonymous subclass object declaration:
 ```java
-public static final GameState MY_STATE = new GameState() {
+public static final GameState MY_STATE = new GameState("My state", 15, 1000, false) {
+    @Override
     public void onInit() {
-        System.out.println("This state started");
+        System.out.println("This state has just started.");
+    }
+
+    @Override
+    public void tick() {
+        System.out.println("A second has passed.");
+    }
+
+    @Override
+    public void onEnd() {
+        System.out.println("This state has just ended.");
     }
 }
 ```
