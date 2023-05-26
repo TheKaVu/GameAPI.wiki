@@ -8,6 +8,16 @@ GameState object has predefined handler methods that are called on specific acti
 
 > **Note:** This methods aren't declared abstract thus the override is optional. All three have empty bodies so do nothing.
 
-There is also one other predefined method - `shouldEnd()` which determines if the state should be terminated. It returns `false` by default.
+There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
 
 ## Usage
+Best way to declare a game state is to make it a *public static final* field and assign it an object of anonymous subclass of GameState class.
+
+GameState anonymous subclass object declaration:
+```java
+public static final GameState MY_STATE = new GameState() {
+    public void onInit() {
+        System.out.println("This state started");
+    }
+}
+```
