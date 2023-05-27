@@ -1,3 +1,4 @@
+> This unit tells all about how to control the game.
 # GameState
 ## Info
 GameState class is an abstract class used to create game states. The game state is the part of the game timeline, with specific duration expressed in time units. Those are of given length in milliseconds.
