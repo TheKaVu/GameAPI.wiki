@@ -38,6 +38,10 @@ public static final GameState MY_STATE = new GameState("My state", 15, 1000, fal
 ## Info
 GameStateTimer class is one of the key class for creating a game engine. It is a special timer that operates on GameState objects and gives ability to split the one game timeline into separate parts (game states) that differ from each other by the name, duration and happening events. That allows the user to precisely define what and when should happen in the game and control the timeline.
 
+The timer has two counting types:
+* normal counting - the timer counts from 0 to current state duration
+* counting back - the timer counts back from current state duration back to 0
+
 ## Usage
 ### Initialization
 GameStateTimer object can be created using a constructor or fetched from the GameManager object usnig `GameManager.getGameStateTimer()` function. It is recommended to have one GameStateTimer per game for consistency and to avoid ambiguity.
@@ -58,6 +62,7 @@ Game control happens by using GameStateTimer dedicated functions:
 * `.terminate` - terminates the current GameState and runs next from schedule if specified
 * `.pause` - pauses the timer if running
 * `.resume` - resumes the timer if paused
+* `.prompt` - if running, instantly executes common timer cycle iteration: checks for ending the state and calls `GameState.tick()` function but **does not** count a time
 
 > **Note:** If timer runs no state (ex. if it was terminated) it runs the `GameState.EMPTY` state which does nothing. Timer cannot hold the _null_ value for a state!
 
