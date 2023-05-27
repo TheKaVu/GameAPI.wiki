@@ -1,0 +1,35 @@
+## GameState
+### Info
+GameState class is an abstract class used to create game states. The game state is the part of the game timeline, with specific duration expressed in time units. Those are of given length in milliseconds.
+
+GameState object has predefined handler methods that are called on specific action:
+* `onInit()` is called when the state is initialized
+* `tick()` is called every time the time counter increases
+* `onEnd()` is called when the state is terminated
+
+> **Note:** This methods aren't declared abstract thus the override is optional. All three have empty bodies so do nothing.
+
+There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
+
+### Usage
+Best way to declare a game state is to make it a *public static final* field and assign it an object of anonymous subclass of GameState class.
+
+GameState anonymous subclass object declaration:
+```java
+public static final GameState MY_STATE = new GameState("My state", 15, 1000, false) {
+    @Override
+    public void onInit() {
+        System.out.println("This state has just started.");
+    }
+
+    @Override
+    public void tick() {
+        System.out.println("A second has passed.");
+    }
+
+    @Override
+    public void onEnd() {
+        System.out.println("This state has just ended.");
+    }
+}
+```
