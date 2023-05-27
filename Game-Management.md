@@ -15,7 +15,8 @@ GameManager mainly stores other, more percise and cathegorized tools. It is crea
 
 Each of these tools will be described in this wiki.
 
-## Info
+## GameType class
+### Info
 GameState class is an abstract class used to create game states. The game state is the part of the game timeline, with specific duration expressed in time units. Those are of given length in milliseconds.
 
 GameState object has predefined handler methods that are called on specific action:
@@ -27,7 +28,7 @@ GameState object has predefined handler methods that are called on specific acti
 
 There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
 
-## Usage
+### Usage
 Best way to declare a game state is to make it a *public static final* field and assign it an object of anonymous subclass of GameState class.
 
 GameState anonymous subclass object declaration:
