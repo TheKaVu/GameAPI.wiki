@@ -12,6 +12,7 @@ GameState object has predefined handler methods that are called on specific acti
 There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
 
 ## Usage
+### Instantiation
 Best way to declare a game state is to make it a *public static final* field and assign it an object of anonymous subclass of GameState class.
 
 GameState anonymous subclass object declaration:
