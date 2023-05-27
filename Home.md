@@ -8,7 +8,7 @@ As you search through files you may realize that the API is devided into couple 
 
 * **.game**: This package contains main tools to manage the game flow. Its main class is `GameManager.java`, which is the tool you will always use when coding a game engine.
 
-* **.statistic**: This package provides statistic system that lets you easily store and manage local player statistics. The root for all statistic is generic `Statistic.java` interface.
+* **.statistic**: This package provides statistic system that lets you easily store and manage local player statistics. The root for all statistics is generic `Statistic.java` interface.
 
 * **.world**: This package involves functionalities for manipulating the world and its particular areas.
 
