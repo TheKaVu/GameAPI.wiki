@@ -16,7 +16,11 @@ public static GameManager getGameManager() {
 > **Note:** GameManager constructor contains multiple overloads. This listing shows the use of just one of them.
 
 ## GameType
-GameType class defines the basic properties of the game, such as name, minimum and maximum amount of players. Those are specified in the constructor. Although, there are 3 ways to add more properties to this:
+### Info
+GameType class defines the basic properties of the game, such as name, minimum and maximum amount of players. It is stored in GameManager object and functions as a set of constant and dynamic data that is meaningful for the game flow. 
+
+### Usage
+GameType class itself stores most basic properties, which values are specified in the constructor. Although, there are 3 easy ways to add more properties:
 1. Use `GameType.getProperties()` function to get properties where you can add new:
 ```java
 GameType myGameType = new GameType("MyGame", "mygame", "mg", 4, 16);
