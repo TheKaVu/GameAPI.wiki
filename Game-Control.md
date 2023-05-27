@@ -71,7 +71,7 @@ Game control happens by using GameStateTimer dedicated functions:
 ConditionalListener adds a condition gate for the listener. The event will only be passed down to the handled listener if the condition is met.
 
 ## Usage
-ConditionalListener object is created using a constructor that accepts 2 arguments: a `Listener` to handle and `BooleanSupplier` or `Predicate<Event>` as a condition. The handled listener is registered using `ConditionalListener.register()` function.
+ConditionalListener object is created using a constructor that accepts 2 arguments: a `Listener` to handle and `BooleanSupplier` or `Predicate<Event>` as a condition. The handled listener is registered using `ConditionalListener.register(Plugin)` function.
 
 Declaring custom listener with static condition function:
 ```java
@@ -98,5 +98,5 @@ public class PlayerPickupItemListener implements Listener {
 Creating associated ConditionalListener object
 ```java
 ConditionalListener cl = new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition);
-cl.register()
+cl.register(this); // PlayerPickupItemListener listener registration using `this` plugin
 ```
