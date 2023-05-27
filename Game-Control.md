@@ -98,5 +98,5 @@ public class PlayerPickupItemListener implements Listener {
 Creating associated ConditionalListener object
 ```java
 ConditionalListener cl = new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition);
-cl.register(this); // PlayerPickupItemListener listener registration using `this` plugin
+cl.register(this); // PlayerPickupItemListener listener registration using this plugin
 ```
