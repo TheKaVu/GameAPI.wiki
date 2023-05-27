@@ -68,7 +68,7 @@ ConditionalListener adds a condition gate for the listener. The event will only 
 ## Usage
 ConditionalListener object is created using a constructor that accepts 2 arguments: a `Listener` to handle and `BooleanSupplier` or `Predicate<Event>` as a condition. The handled listener is registered using `ConditionalListener.register()` function.
 
-Declaring custom listener with :
+Declaring custom listener with static condition function:
 ```java
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
