@@ -1,5 +1,5 @@
-## GameState
-### Info
+# GameState
+## Info
 GameState class is an abstract class used to create game states. The game state is the part of the game timeline, with specific duration expressed in time units. Those are of given length in milliseconds.
 
 GameState object has predefined handler methods that are called on specific action:
@@ -11,7 +11,7 @@ GameState object has predefined handler methods that are called on specific acti
 
 There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
 
-### Usage
+## Usage
 Best way to declare a game state is to make it a *public static final* field and assign it an object of anonymous subclass of GameState class.
 
 GameState anonymous subclass object declaration:
@@ -34,9 +34,9 @@ public static final GameState MY_STATE = new GameState("My state", 15, 1000, fal
 }
 ```
 
-## GameStateTimer
-### Info
+# GameStateTimer
+## Info
 GameStateTimer class is one of the key class for creating a game engine. It is a special timer that operates on GameState objects and gives ability to split the one game timeline into separate parts (game states) that differ from each other by the name, duration and happening events. That allows the user to precisely define what and when should happen in the game and control the timeline.
 
-### Usage
+## Usage
 GameStateTimer object 
