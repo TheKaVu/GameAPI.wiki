@@ -12,7 +12,6 @@ GameState object has predefined handler methods that are called on specific acti
 There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
 
 ## Usage
-### Instantiation
 Best way to declare a game state is to make it a *public static final* field and assign it an object of anonymous subclass of GameState class.
 
 GameState anonymous subclass object declaration:
@@ -40,6 +39,7 @@ public static final GameState MY_STATE = new GameState("My state", 15, 1000, fal
 GameStateTimer class is one of the key class for creating a game engine. It is a special timer that operates on GameState objects and gives ability to split the one game timeline into separate parts (game states) that differ from each other by the name, duration and happening events. That allows the user to precisely define what and when should happen in the game and control the timeline.
 
 ## Usage
+### Instantiation
 GameStateTimer object can be created using a constructor or fetched from the GameManager object usnig `GameManager.getGameStateTimer()` function. It is recommended to have one GameStateTimer per game for consistency and to avoid ambiguity.
 
 ```java
