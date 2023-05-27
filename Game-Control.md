@@ -59,4 +59,4 @@ Game control happens by using GameStateTimer dedicated methods:
 * `.pause` - pauses the timer if running
 * `.resume` - resumes the timer if paused
 
-> **Note:** If timer runs no state (ex. if it was terminated) it runs the _`GameState.EMPTY`_ state which does nothing. Timer cannot hold the _null_ value for a state!
+> **Note:** If timer runs no state (ex. if it was terminated) it runs the `GameState.EMPTY` state which does nothing. Timer cannot hold the _null_ value for a state!
