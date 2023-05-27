@@ -1,4 +1,3 @@
-> This unit tells all about how to control the game.
 # GameState
 ## Info
 GameState class is an abstract class used to create game states. The game state is the part of the game timeline, with specific duration expressed in time units. Those are of given length in milliseconds.
@@ -40,4 +39,15 @@ public static final GameState MY_STATE = new GameState("My state", 15, 1000, fal
 GameStateTimer class is one of the key class for creating a game engine. It is a special timer that operates on GameState objects and gives ability to split the one game timeline into separate parts (game states) that differ from each other by the name, duration and happening events. That allows the user to precisely define what and when should happen in the game and control the timeline.
 
 ## Usage
-GameStateTimer object 
+GameStateTimer object can be created using a constructor or fetched from the GameManager object usnig GameManager.getGameStateTimer() function. It is recommended to have one GameStateTimer per game for consistency and to avoid ambiguity.
+
+```java
+GameStateTimer gsTimer;
+// Object creation
+gsTimer = new GameStateTimer(this);
+// Fetch from GameManager object
+gsTimer = gameManager.getGameStateTimer();
+
+```
+
+> GameStateTimer constructor has various overloads. One parameter they have in common is the plugin parameter.
