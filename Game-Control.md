@@ -12,7 +12,7 @@ GameState object has predefined handler methods that are called on specific acti
 There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
 
 ## Usage
-Best way to declare a game state is to make it a *public static final* field and assign it an object of anonymous subclass of GameState class.
+Best way to declare a game state is to make it a _public static final_ field and assign it an object of anonymous subclass of GameState class.
 
 GameState anonymous subclass object declaration:
 ```java
@@ -59,4 +59,4 @@ Game control happens by using GameStateTimer dedicated methods:
 * `.pause` - pauses the timer if running
 * `.resume` - resumes the timer if paused
 
-> **Note:** If timer runs no state (ex. if it was terminated) it runs the GameState.EMPTY state which does nothing. Timer cannot hold the *null* value for a state!
+> **Note:** If timer runs no state (ex. if it was terminated) it runs the _`GameState.EMPTY`_ state which does nothing. Timer cannot hold the _null_ value for a state!
