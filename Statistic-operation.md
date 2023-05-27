@@ -48,5 +48,5 @@ public final class MyLockableStatistic extends LockableStatistic<Integer> {
 }
 ```
 
-### Triggers
+# Triggers
 Statistic are automaticly counted using Trigger objects. Triggers are triggered when the particular event is called.
