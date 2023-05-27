@@ -33,3 +33,10 @@ public static final GameState MY_STATE = new GameState("My state", 15, 1000, fal
     }
 }
 ```
+
+## GameStateTimer
+### Info
+GameStateTimer class is one of the key class for creating a game engine. It is a special timer that operates on GameState objects and gives ability to split the one game timeline into separate parts (game states) that differ from each other by the name, duration and happening events. That allows the user to precisely define what and when should happen in the game and control the timeline.
+
+### Usage
+GameStateTimer object 
