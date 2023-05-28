@@ -110,7 +110,7 @@ RegisteredStatistic<Integer> intStatistic = gameManager.getRegisteredStatistic(n
 
 // Adding a member
 UUID member = UUID.random();
-intStatistic.addMember(member); // Here member is automaticly given the default value of the parent Statistic.
+intStatistic.addMember(member); // Here member is automaticly given the default value of the parent Statistic
 
 // Incrementing the value
 intStatistic.execFor(member, IntStatistic::increment);
