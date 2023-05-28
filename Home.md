@@ -3,6 +3,8 @@ Welcome to the GameAPI wiki!
 
 GameAPI is the Spigot-API based library that provides multiple tools for creating plugins that are ment to be functioning as game engines. The API contains a lot of useful and easy to use utilities. All implemented mechanics give you ability to fully control the game flow and all actions taking place in the world.
 
+![gameapi_banner](https://github.com/TheKaVu/GameAPI/assets/130859839/b1f34733-efe7-484b-82c3-6dd7d6004a15)
+
 ## API structure
 As you search through files you may realize that the API is devided into couple sections.
 
