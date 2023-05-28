@@ -1,6 +1,3 @@
-***
-### ⚠️This API is in active development. Every mentioned feature might not exist yet!
-***
 ## Welcome
 Welcome to the GameAPI wiki!
 
