@@ -11,7 +11,7 @@ import dev.kavu.gameapi.GameEngine;
 import dev.kavu.gameapi.GameType;
 import dev.kavu.gameapi.GameManager;
 
-public class MyGameEngine extends GameEngine {
+public final class MyGameEngine extends GameEngine {
 
     private final GameType gameType = new GameType("MyGame", "mygame", "mg", 4, 16);
     
