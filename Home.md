@@ -1,5 +1,5 @@
 ***
-### ⚠️This wiki describes the nearest upcoming release. Every mentioned feature might be still in development state. ⚠️
+### ⚠️This API is in active development. Every mentioned feature might not exist yet. ⚠️
 ***
 ## Welcome
 Welcome to the GameAPI wiki!
