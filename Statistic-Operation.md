@@ -53,7 +53,7 @@ Statistics can be easily automaticated by using triggers. Those are specified in
 
 # Trigger
 ## Info
-Statistic are automaticly counted using Trigger objects. Triggers are triggered when the particular event is called, and react with given response. Also, the `StatisticTriggerEvent` event is called when any trigger is triggered.
+Statistics are automaticly counted using Trigger objects. Triggers are triggered when the particular event is called, and react with given response. Also, the `StatisticTriggerEvent` event is called when any trigger is triggered.
 
 ## Usage
 Triggers are created via constructor, where the monitored event is specified by its class. Before this event is catched it can be validated using the validator.
@@ -78,8 +78,9 @@ The exact condition when the triggers can be triggered can be specified using `@
 
 ## Usage
 The `@Condition` annotation has two properties:
-* `.negate` - determines if the result should be flipped; default _false_
-* `.alternate` - determines if the condition should be treated as an alternative one 
+* `.negate` - determines if the result should be negated; default _false_
+* `.alternate` - determines if the condition should be treated as an alternative one; default _false_
+If any of the proper (not alternative) condition fails, whole test fails. Then any alternative condition, if specified, will make the test pass.
 
 # RegisteredStatistic
 ## Info
