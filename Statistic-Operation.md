@@ -80,7 +80,10 @@ The exact condition when the triggers can be triggered can be specified using `@
 The `@Condition` annotation has two properties:
 * `.negate` - determines if the result should be negated; default _false_
 * `.alternate` - determines if the condition should be treated as an alternative one; default _false_
-If any of the proper (not alternative) condition fails, whole test fails. Then any alternative condition, if specified, will make the test pass.
+
+> **Note:** If any of the proper (not alternative) condition fails, whole test fails. Then any alternative condition, if specified, will make the test pass.
+
+> **Note:** The `@Condition` annotation is also used in `LockableStatistic` declaration. You can find it [here](https://github.com/TheKaVu/GameAPI/blob/master/src/main/java/dev/kavu/gameapi/statistic/LockableStatistic.java)
 
 # RegisteredStatistic
 ## Info
