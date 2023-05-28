@@ -76,6 +76,10 @@ public Set<Trigger<?>> getTriggers() {
 ## Info
 The exact condition when the triggers can be triggered can be specified using `@Condition` annotation. Boolean functions in the Statistic object annotated with this annotation will be run and if the final result will be true the trigger will be triggered.
 
+Annotated function must fulfill the following conditions:
+1. The annotated function **has to** return the _boolean_
+2. It can accept no arguments, or one of `UUID` type
+
 ## Usage
 The `@Condition` annotation has two properties:
 * `.negate` - determines if the result should be negated; default _false_
