@@ -78,16 +78,47 @@ The exact condition when the triggers can be triggered can be specified using `@
 
 Annotated function must fulfill the following conditions:
 1. The annotated function **has to** return the _boolean_
-2. It can accept no arguments, or one of `UUID` type
+2. It can accept no arguments, or one of `UUID` type. The passed `UUID` object will be the member that the trigger was triggered for.
 
 ## Usage
 The `@Condition` annotation has two properties:
 * `.negate` - determines if the result should be negated; default _false_
 * `.alternate` - determines if the condition should be treated as an alternative one; default _false_
 
-> **Note:** If any of the proper (not alternative) condition fails, whole test fails. Then any alternative condition, if specified, will make the test pass.
+> **Note:** If any of the proper (not alternative) condition fails, whole test fails. Then any alternative condition that returns _true_, if specified, will make the test pass.
 
-> **Note:** The `@Condition` annotation is also used in `LockableStatistic` declaration. You can find it [here](https://github.com/TheKaVu/GameAPI/blob/master/src/main/java/dev/kavu/gameapi/statistic/LockableStatistic.java)
+The usage of `@Condition` annotation can be seen in the `LockableStatistic` class declaration:
+```java
+package dev.kavu.gameapi.statistic;
+
+import java.util.HashMap;
+import java.util.UUID;
+
+public abstract class LockableStatistic<T extends Number> implements Statistic<T>{
+
+    private boolean locked;
+
+    private final HashMap<UUID, Boolean> locks = new HashMap<>();
+
+    public void setLocked(boolean locked) {
+        this.locked = locked;
+    }
+
+    public void setLocked(UUID member, boolean locked){
+        locks.replace(member, locked);
+    }
+
+    @Condition(negate = true)
+    public boolean isLocked() {
+        return locked;
+    }
+
+    @Condition(negate = true)
+    public boolean isLocked(UUID member) {
+        return locks.getOrDefault(member, true);
+    }
+}
+```
 
 # RegisteredStatistic
 ## Info
