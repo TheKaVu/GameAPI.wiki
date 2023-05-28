@@ -1,4 +1,4 @@
-## Technical info
+# Technical info
 * Java version: 8
 * Build: Maven
 * Minecraft version: 1.8.8+
