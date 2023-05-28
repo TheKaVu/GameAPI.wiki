@@ -1,3 +1,6 @@
+***
+### ⚠️This wiki describes the nearest upcoming release. Every mentioned feature might be still in development state. ⚠️
+***
 ## Welcome
 Welcome to the GameAPI wiki!
 
@@ -19,7 +22,3 @@ If you are a programmer willing to learn about how to use this API, see the side
 
 ## Links
 * Project: **[@TheKaVu GameAPI](https://github.com/users/TheKaVu/projects/1)**
-
-***
-### ⚠️This wiki describes the nearest upcoming release. Every mentioned feature might be still in development state. ⚠️
-***
