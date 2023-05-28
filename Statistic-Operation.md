@@ -1,0 +1,104 @@
+# Statistic interface
+## Info
+Statistic interface is the root for all the statistics. It is a generic interface of `<T extends Number>` which simply means the `T` can only be a number. Statistic are counted automaticly and manually during the game. The user can define how and when they are counted.
+
+## Usage
+### Declaration
+The `.statistic` package contains a subpackage `.common` which contains six predefined statistic interfaces of all six primitive numeric types. Those are ment to be implemented to create a statistic as the concept is to make one class per one. There is also an abstract class `LockableStatistic` that adds an ability to lock whole statistic, thus making it irresponsive for any value change operation.
+
+Statistic declaration using `IntStatistic` interface: 
+```java
+import dev.kavu.gameapi.statistic.common.IntStatistic;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class MyStatistic implements IntStatistic {
+    
+    @Override
+    public Integer getDefault() {
+        return 0;
+    }
+
+    @Override
+    public Set<Trigger<?>> getTriggers() {
+        return new HashSet<>(); // No triggers
+    }
+}
+```
+
+Statistic declaration using `IntStatistic` interface: 
+```java
+import dev.kavu.gameapi.statistic.LockableStatistic
+
+import java.util.HashSet;
+import java.util.Set;
+
+public final class MyLockableStatistic extends LockableStatistic<Integer> {
+
+    @Override
+    public Integer getDefault() {
+        return 0;
+    }
+
+    @Override
+    public Set<Trigger<?>> getTriggers() {
+        return new HashSet<>();
+    }
+}
+```
+
+### Automatication
+Statistics can be easily automaticated by using triggers. Those are specified in returned `Set` by `Statistic.getTriggers()` function.
+
+# Trigger
+## Info
+Statistic are automaticly counted using Trigger objects. Triggers are triggered when the particular event is called, and react with given response. Also, the `StatisticTriggerEvent` event is called when any trigger is triggered.
+
+## Usage
+Triggers are created via constructor, where the monitored event is specified by its class. Before this event is catched it can be validated using the validator.
+
+Example player death trigger:
+```java
+@Override
+public Set<Trigger<?>> getTriggers() {
+    Set<Trigger<?>> triggers = new HashSet<>();
+    // Trigger initialization
+    Trigger<PlayerDeathEvent> playerDeathTrigger = 
+        new Trigger<>(PlayerDeathEvent.class, playerDeathEvent -> playerDeathEvent.getEntity().getUniqueId());
+
+    triggers.add(playerDeathTrigger);
+    return triggers;
+}
+```
+
+# RegisteredStatistic
+## Info
+Registering a statistic means creating a RegisteredStatistic object with a use of particular Statistic object. It is the way to actually make statistic work. Every RegisteredStatistic has a map of members expressed by UUID associated with the value of same type as the generic parameter of Statistic object.
+
+## Usage
+### Registration
+Registration happens by the GameManager object, that stores all RegisteredStatistic objects. Note that there can be only one statistic registered per one class. Ex. two objects of `MyStatistic` class **cannot** be registered.
+
+MyStatistic object registration:
+```java
+gameManager.registerStatistic(new MyStatistic());
+```
+
+Statistic can also be obtained using `GameManager.getRegisteredStatistic()` function by passing the statistic class:
+```java
+// Getting RegisteredStatistic object by class
+RegisteredStatistic<Integer> regStat = gameManager.getRegisteredStatistic(new MyStatistic(), this);
+
+// Retrieving the statistic from RegisteredStatistic object
+MyStatistic myStatistic = (MyStatistic) regStat.getStatistic();
+```
+
+### Storage and value modifying
+Every RegisteredStatisti stores a map of members as UUID objects associated with values of type same as the generic of parent Statistic object. Those can be modified using following functions:
+* `.exec` - executes the function for every member
+* `.execFor` - executes the function for specified member if present
+
+> **Note:** The `Function<T, T>` accepts the current value and returns new to be assigned.
+
+The value change can also be achieved by calling `RegisteredStatistic.trigger(UUID)` function. It is a manual trigger that can be called any time. Although, it will not give any default response, but will call the `StatisticTriggerEvent` with an event field set to null.
