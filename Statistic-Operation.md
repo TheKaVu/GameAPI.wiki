@@ -49,7 +49,7 @@ public final class MyLockableStatistic extends LockableStatistic<Integer> {
 ```
 
 ### Automatication
-Statistics can be easily automaticated by using triggers. Those are specified in returned `Set` by `Statistic.getTriggers()` function.
+Statistics can be easily automaticated by using triggers. Those are specified in returned `Set` by `Statistic.getTriggers()` function. 
 
 # Trigger
 ## Info
@@ -71,6 +71,15 @@ public Set<Trigger<?>> getTriggers() {
     return triggers;
 }
 ```
+
+# @Condition
+## Info
+The exact condition when the triggers can be triggered can be specified using `@Condition` annotation. Boolean functions in the Statistic object annotated with this annotation will be run and if the final result will be true the trigger will be triggered.
+
+## Usage
+The `@Condition` annotation has two properties:
+* `.negate` - determines if the result should be flipped; default _false_
+* `.alternate` - determines if the condition should be treated as an alternative one 
 
 # RegisteredStatistic
 ## Info
