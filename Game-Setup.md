@@ -1,9 +1,39 @@
-## GameManager
-### Info
+# GameEngine
+## Info
+GameEngine is an abstract subclass of JavaPlugin class provided by Spigot API. It declares two abstract getters for two key objects for the game logic: GameManager and GameType object. It gives an ability to create a compatibility and easy access to the major data in each engine plugin - defined game manager as well as specified game type.
+
+## Usage
+Creating the plugin based on GameEngine class doesn't differ much from extending the well known JavaPlugin class, except for two additional getters. Those will be used to obtain GameManager and GameType at any time, but also force the user to initialize them, as their presence is obligatory.
+
+Custom game engine plugin class declaration:
+```java
+import dev.kavu.gameapi.GameEngine;
+import dev.kavu.gameapi.GameType;
+import dev.kavu.gameapi.GameManager;
+
+public class MyGameEngine extends GameEngine {
+
+    private final GameType gameType = new GameType("MyGame", "mygame", "mg", 4, 16);
+    
+    private final GameManager gameManager = new GameManager(this);
+
+    @Override
+    public GameType getGameType() {
+        return gameType;
+    }
+
+    @Override
+    public GameManager getGameManager() {
+        return gameManager;
+    }
+}
+```
+
+# GameManager
+## Info
 GameManager class is the center of this whole API. It collects almost all necessary tools for the full game management. It is fine to store GameManager object in a variable as shown below, although, it is more recomended to store it in a static final field instead. This is because of the concept of GameManager as a *one* and *permament* tool for controlling the whole game. Best practice is to declare it in main plugin class.
 
-### Usage
-
+## Usage
 GameManager mainly stores other, more percise and cathegorized tools. It is created to accumulate them in one class and also predefine some if not specified in constructor. That makes it more flexible and comofrtable to use.
 GameManager field declaration with additional getter:
 ```java
@@ -15,11 +45,11 @@ public static GameManager getGameManager() {
 ```
 > **Note:** GameManager constructor contains multiple overloads. This listing shows the use of just one of them.
 
-## GameType
-### Info
+# GameType
+## Info
 GameType class defines the basic properties of the game, such as name, minimum and maximum amount of players. It is stored in GameManager object and functions as a set of constant and dynamic data that is meaningful for the game flow. 
 
-### Usage
+## Usage
 GameType class itself stores most basic properties, which values are specified in the constructor. Although, there are 3 easy ways to add more properties:
 1. Use `GameType.getProperties()` function to get properties where you can add new:
 ```java
@@ -30,6 +60,8 @@ myGameType.getPoperties().setProperty("property2", 1.5);
 ```
 2. Make a subclass of GameType class with additional fields: [*RECOMMENDED*]
 ```java
+import dev.kavu.gameapi.GameType;
+
 public class MyGameType extends GameType {
     // Fields
     private final int property1 = 6;
@@ -50,6 +82,8 @@ public class MyGameType extends GameType {
 ```
 3. Do both:
 ```java
+import dev.kavu.gameapi.GameType;
+
 public class MyGameType extends GameType {
     // Fields
     private final int property1 = 6;
