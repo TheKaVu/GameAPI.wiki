@@ -64,7 +64,7 @@ Game control happens by using GameStateTimer dedicated functions:
 * `.terminate` - terminates the current GameState and runs next from schedule if specified
 * `.pause` - pauses the timer if running
 * `.resume` - resumes the timer if paused
-* `.prompt` - if running, instantly executes common timer cycle iteration: checks for ending the state and calls `GameState.tick()` function but **does not** count a time
+* `.prompt` - if running, instantly executes common timer cycle iteration: checks for ending the state and calls `GameState.tick()` function but **does not** count up a time
 
 > **Note:** If timer runs no state (ex. if it was terminated) it runs the `GameState.EMPTY` state which does nothing. Timer cannot hold the _null_ value for a state!
 
