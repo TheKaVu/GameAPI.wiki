@@ -42,6 +42,8 @@ The timer has two counting types:
 * normal counting - the timer counts from 0 to current state duration
 * counting back - the timer counts back from current state duration back to 0
 
+The counting type is determined by the `GameState.doesReverseTimer()` function called for the current state. Therefore, counting may be different per every state.
+
 ## Usage
 ### Initialization
 GameStateTimer object can be created using a constructor or fetched from the GameManager object usnig `GameManager.getGameStateTimer()` function. It is recommended to have one GameStateTimer per game for consistency and to avoid ambiguity.
