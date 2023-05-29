@@ -1,9 +1,9 @@
 # GameEngine
 ## Info
-GameEngine is an abstract subclass of JavaPlugin class provided by Spigot API. It declares two abstract getters for two key objects for the game logic: GameManager and GameType object. It gives an ability to create a compatibility and easy access to the major data in each engine plugin - defined game manager as well as specified game type.
+GameEngine is an abstract subclass of JavaPlugin class provided by Spigot API. It declares two abstract getters for two key objects for the game logic: GameManager and GameType object. It gives an ability to create a consistency in every game engine plugin and easy access to the major data in each one of them.
 
 ## Usage
-Creating the plugin based on GameEngine class doesn't differ much from extending the well known JavaPlugin class, except for two additional getters. Those will be used to obtain GameManager and GameType at any time, but also force the user to initialize them, as their presence is obligatory.
+Creating the plugin based on GameEngine class doesn't differ much from extending the well known JavaPlugin class, except for two additional getters. Those will be used to obtain GameManager and GameType at any time.
 
 Custom game engine plugin class declaration:
 ```java
@@ -35,11 +35,11 @@ public final class MyGameEngine extends GameEngine {
 GameManager class collects almost all necessary tools for the full game management. It is fine to store GameManager object in a variable as shown below, although, it is more recomended to store it in a _final_ field instead. This is because of the concept of GameManager as a _one_ and _permament_ tool for controlling the whole game. Best practice is to declare it in main plugin class (extending `GameEngine`) and return by `GameEngnie.getGameManager()` function.
 
 ## Usage
-GameManager mainly stores other, more percise and cathegorized tools. It is created to accumulate them in one class and also predefine some if not specified in the constructor. That makes it more flexible and comofrtable to use.
+GameManager mainly stores other, more percise and cathegorized tools. It is created to accumulate them in one class and also predefine some if not specified in the constructor. Thus, it will be the source for other important game logic parts, as for ex.: `GameStateTimer` or `MapManager`.
 
 # GameType
 ## Info
-GameType class defines the basic properties of the game, such as name, minimum and maximum amount of players. It should be stored in GameEngine class. It functions as a set of constant and dynamic data that is meaningful for the game flow. 
+GameType class defines the basic properties of the game, such as name, minimum and maximum amount of players. It should be stored in GameEngine class. It functions as a set of constant and dynamic data that is meaningful for the game logic. 
 
 ## Usage
 GameType class itself stores most basic properties, which values are specified in the constructor. Although, there are 3 easy ways to add more properties:
