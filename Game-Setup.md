@@ -103,3 +103,21 @@ Rule object declaration:
 ```java
 Rule<Rule.Basic> myRule = new Rule<>("my_rule", Rule.Basic.ON);
 ```
+
+# RuleSet
+## Info
+RuleSet is a HashSet of Rule objects, used to store them in one place. It has all HashSet features, but also one for getting Rule objects by passing the name.
+
+## Usage
+RuleSet is declared easily by no-args constructor:
+```java
+RuleSet rules = new RuleSet();
+```
+
+Adding elements functions as in regular HashSet. Obtaining rule object happens by `RuleSet.getRule(String)` function:
+```java
+// Adding rule to set
+rules.add(myRule);
+// Getting rule of "my_rule" name
+myRule = rules.getRule("my_rule", Rule.Basic.class);
+```
