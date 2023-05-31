@@ -91,3 +91,15 @@ public class MyGameType extends GameType {
     }
 }
 ```
+
+# Rule
+## Info
+Rule is a generic of any enumeration type. It consists of name and the state of given enumeration. Main task of rule is to signify how the game should act in certain situations.
+
+## Usage
+Rule objects are declared using constructor which accepts the name and initial state.
+
+Rule object declaration:
+```java
+Rule<Rule.Basic> myRule = new Rule<>("my_rule", Rule.Basic.ON);
+```
