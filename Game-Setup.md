@@ -121,3 +121,11 @@ rules.add(myRule);
 // Getting rule of "my_rule" name
 myRule = rules.getRule("my_rule", Rule.Basic.class);
 ```
+
+As the RuleSet is a subclass of Collection interface it can be iterated through using foreach loop:
+
+```java
+for(Rule<?> rule : rules) {
+   System.out.println(rule.getState().toString());
+}
+```
