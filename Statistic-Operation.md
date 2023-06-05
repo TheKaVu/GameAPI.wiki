@@ -74,7 +74,7 @@ public Set<Trigger<?>> getTriggers() {
 
 # @Condition
 ## Info
-The exact condition when the triggers can be triggered can be specified using `@Condition` annotation. Boolean functions in the Statistic object annotated with this annotation will be run and if the final result will be true the trigger will be triggered.
+The exact condition when the triggers can be triggered can be specified using `@Condition` annotation. Boolean functions in the Statistic object annotated with this annotation will be run and if the final result is _true_, the trigger will be triggered.
 
 Annotated function must fulfill the following conditions:
 1. The annotated function **has to** return the _boolean_
