@@ -21,11 +21,13 @@ Area personalArea = new Area(player::getLocation, 10, 10, 10, AreaShape.ELLIPSOI
 
 # AreaController
 ## Info
-AreaController is the controller used to operate on area object and detect entities inside.
+AreaController is the controller used to operate on Area objects and predicate if certain location, thus also certain entity, is within the bounds of any area. Controller will pick the area of the highest priority.
 
 ## Usage
-AreaController object is created using constructor accepting Area object as th parameter.
+AreaController object is created using constructor accepting the plugin object.
 
 ```java
-AreaController controller = new AreaController(area);
+AreaController controller = new AreaController(this);
 ```
+
+> **Note:** It may also accept the predefined `<Area, Integer>` priority map
