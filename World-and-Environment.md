@@ -24,6 +24,7 @@ Area personalArea = new Area(player::getLocation, 10, 10, 10, AreaShape.SPHERE);
 AreaController is the controller used to operate on Area objects and predicate if certain location, thus also certain entity, is within the bounds of any area. Controller will pick the area of the highest priority.
 
 ## Usage
+### Declaration
 AreaController object is created using constructor accepting the plugin object.
 
 ```java
@@ -32,3 +33,18 @@ controller.addArea(area, 1);
 ```
 
 > **Note:** It may also accept the predefined `<Area, Integer>` priority map.
+
+### Adding areas
+Adding Area objects to AreaController can be done using `AreaController.addArea(Area, int)` function. The integer value is the priority of Area object considered while picking one.
+
+```java
+Area priorArea = controller.getArea(location);
+```
+
+> **Note:** If the controller encounters two or more overlapping areas with same priority on picking one for location within each one of these, it will throw `AreaPickEquivocationException`.
+
+Every area the specified location is in, can be obtained as a `HashSet<Area>` object by `AreaController.getAreas(location)` function:
+
+```java
+HashSet<Area> allAreas = controller.getAreas(location);
+``` 
