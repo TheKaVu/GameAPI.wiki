@@ -16,7 +16,7 @@ As Area constructor overload accepts the supplier of location, the area center c
 Creating a sphere area with radius equal 10 and center in player's location:
 
 ```java
-Area personalArea = new Area(player::getLocation, 10, 10, 10, AreaShape.ELLIPSOID);
+Area personalArea = new Area(player::getLocation, 10, 10, 10, AreaShape.SPHERE);
 ```
 
 # AreaController
