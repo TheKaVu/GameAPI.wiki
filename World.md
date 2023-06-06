@@ -5,7 +5,20 @@ Area class is used to define the area of specific size, location and shape and c
 ## Usage
 Area objects are defined using the constructor which defies area center, size in three dimensions and shape.
 
-Creating 6x8x10 area with shape of rectangle:
+Creating `6`x`8`x`10` area with shape of cuboid:
+
 ```java
-Area area = new Area(location, 3, 4, 5, AreaShape.RECTANGLE);
+Area area = new Area(location, 3, 4, 5, AreaShape.CUBOID);
 ```
+
+As Area constructor overload accepts the supplier of location, the area center can be dependant from e.g. player's location.
+
+Creating a sphere area with radius equal 10 and center in player's location:
+
+```java
+Area personalArea = new Area(player::getLocation, 10, 10, 10, AreaShape.ELLIPSOID);
+```
+
+# AreaController
+## Info
+AreaController are the controllers used to operate on area and detect entities in it.
