@@ -28,6 +28,7 @@ AreaController object is created using constructor accepting the plugin object.
 
 ```java
 AreaController controller = new AreaController(this);
+controller.addArea(area, 1);
 ```
 
-> **Note:** It may also accept the predefined `<Area, Integer>` priority map
+> **Note:** It may also accept the predefined `<Area, Integer>` priority map.
