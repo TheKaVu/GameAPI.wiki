@@ -1,6 +1,11 @@
 # Area
 ## Info
-Area class is used to define the area of specific size, location and shape and check the player presence in it. With proper event listeners it allows to create truly interactive world.
+Area class is used to define the area of specific size, location and shape and check the player presence in it. With proper event listeners it allows to create truly interactive world. It has three abstract methods handling three major events for the particular area:
+* `.onEnter` - runs when player enters the area
+* `.onMove` - runs when the player moves inside of area (called on `PlayerMoveEvent`)
+* `onLeave` - runs when player leaves the area
+
+Area class has a PlainArea subclass which simply overrides the abstract methods with empty block of code, simultaneously applying no functionality to these handler methods.
 
 ## Usage
 Area objects are defined using the constructor which defies area center, size in three dimensions and shape.
