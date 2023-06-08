@@ -47,4 +47,23 @@ Every area the specified location is in, can be obtained as a `HashSet<Area>` ob
 
 ```java
 HashSet<Area> allAreas = controller.getAreas(location);
-``` 
+```
+
+# AreaShape
+## Info
+AreaShape interface specifies the shape basing on Area object. It provides some predefined shapes such as:
+* `CUBOID` - cuboid of doubled area sizes; `3`x`4`x`5` = `6`x`8`x`10`
+* `SPHERE` - ellipsoid of three radiuses suitable with area sizes
+* `CYLINDER` - elliptic cylinder of height equal to doubled area `y` size and ellipsoid as base of radiuses suitable with area `x` and `z` size
+
+## Usage
+As AreaShape interface is a functional interface, it can be declared with _lambda expression_. This the declaration of `AreaShape.CUBOID` field:
+```java
+AreaShape CUBOID = (area, pos) -> {
+    Location center = area.getCenter();
+    Point3D centerPoint = new Point3D(center.getX(), center.getY(), center.getZ());
+    Point3D posPoint = new Point3D(pos.getX(), pos.getY(), pos.getZ());
+    Point3D diff = centerPoint.subtract(posPoint);
+    return Math.abs(diff.getX()) <= area.getSizeX() && Math.abs(diff.getY()) <= area.getSizeY() && Math.abs(diff.getZ()) <= area.getSizeZ();
+};
+```
