@@ -13,7 +13,7 @@ Area objects are defined using the constructor which defies area center, size in
 Creating `6`x`8`x`10` area with shape of cuboid:
 
 ```java
-Area area = new Area(location, 3, 4, 5, AreaShape.CUBOID);
+Area area = new PlainArea(location, 3, 4, 5, AreaShape.CUBOID);
 ```
 
 As Area constructor overload accepts the supplier of location, the area center can be dependant from e.g. player's location.
