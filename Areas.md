@@ -56,6 +56,8 @@ AreaShape interface specifies the shape basing on Area object. It provides some 
 * `SPHERE` - ellipsoid of three radiuses suitable with area sizes
 * `CYLINDER` - elliptic cylinder of height equal to doubled area `y` size and ellipsoid as base of radiuses suitable with area `x` and `z` size
 
+The abstract function accepts the Area object the shape is applied to, and Location object representing any location to be checked. `AreaShape.compute(Area,Location)` returns the _true_ if the location is within the bounds of the shape.
+
 ## Usage
 As AreaShape interface is a functional interface, it can be declared with _lambda expression_. This the declaration of `AreaShape.CUBOID` field:
 ```java
