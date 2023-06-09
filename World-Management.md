@@ -74,3 +74,7 @@ AreaShape CUBOID = (area, pos) -> {
     return Math.abs(diff.getX()) <= area.getSizeX() && Math.abs(diff.getY()) <= area.getSizeY() && Math.abs(diff.getZ()) <= area.getSizeZ();
 };
 ```
+
+# GameMap
+## Info
+GameMap interface represents a game map that can be loaded to the world using MapManager
