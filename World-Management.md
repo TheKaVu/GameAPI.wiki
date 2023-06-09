@@ -77,4 +77,13 @@ AreaShape CUBOID = (area, pos) -> {
 
 # GameMap
 ## Info
-GameMap interface represents a game map that can be loaded to the world using MapManager
+GameMap interface represents a game map that can be loaded to the world using MapManager.
+
+## Usage
+GameMap object can be created by instantiating a class implementing the following interface, or be obtained using `MapManager.createMap` function.
+
+```java
+GameMap gameMap = mapManager.createMap("maps/custom/myMap", true);
+```
+
+> **Note:** Directory location specified in first parameter is relative to main directory of MapManager object.
