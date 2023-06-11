@@ -87,3 +87,23 @@ GameMap gameMap = mapManager.createMap("maps/custom/myMap", true);
 ```
 
 > **Note:** Directory location specified in first parameter is relative to main directory of MapManager object.
+
+# MapManager
+## Info
+MapManager class has a simple task of loading and unloading the map from the world and storing the current one
+
+
+## Usage
+### Declaration
+MapManager object is create using a constructor accepting a directory file or path, which will be the default directory that maps will be taken from.
+
+```java
+MapManager mapManager = new MapManager(getPluginFolder());
+```
+
+### Loading a map
+Loading a map object happens by `.loadMap` function accepting GameMap object.
+
+```java
+mapManager.loadMap(gameMap);
+```
