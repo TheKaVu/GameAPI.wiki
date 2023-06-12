@@ -1,20 +1,14 @@
-# GameState
-## Info
-GameState class is an abstract class used to create game states. The game state is the part of the game timeline, with specific duration expressed in time units. Those are of given length in milliseconds.
+## Game state logic
+Game state is the part of the game timeline, with specific duration expressed in time units. It is represented by `GameState` object. Game states are used to split the game into smaller parts to make game control more flexible.
 
-GameState object has predefined handler methods that are called on specific action:
-* `onInit()` is called when the state is initialized
-* `tick()` is called every time the time counter increases
-* `onEnd()` is called when the state is terminated
+Every game state has several properties specified while invoking a constructor:
+* name - name of the state, mainly for display
+* duration - this is the number of periods the state lasts
+* period - length of each period expressed in milliseconds
+* reverseTimer - deterimnes if the game state timer shall count up from 0 or count down to 0
 
-> **Note:** This methods aren't declared abstract thus the override is optional. All three have empty bodies so do nothing.
+Lets declare an example state called `WAITING_FOR_PLAYERS`:
 
-There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
-
-## Usage
-Best way to declare a game state is to make it a _public static final_ field and assign it an object of anonymous subclass of GameState class.
-
-GameState anonymous subclass object declaration:
 ```java
 public static final GameState MY_STATE = new GameState("My state", 15, 1000, false) {
     @Override
@@ -32,6 +26,26 @@ public static final GameState MY_STATE = new GameState("My state", 15, 1000, fal
         System.out.println("This state has just ended.");
     }
 }
+```
+
+> **Note:** This object is declared as final field of an anonymous subclass of `GameState`. It is recommended to do so, in case there is a need for special functionality.
+
+## Event reaction
+As might be seen, declaration above contains empty overrides of some abstract methods provided by `GameState` class. Those are predefined handler methods that are called on specific action:
+* `onInit()` is called when the state is initialized
+* `tick()` is called every time the time counter increases
+* `onEnd()` is called when the state is terminated
+
+> **Note:** This methods aren't declared abstract thus the override is optional. All three have empty bodies so do nothing.
+
+There is also one other predefined method - `shouldEnd()`, which determines if the state should be terminated. It returns `false` by default.
+
+## Usage
+Best way to declare a game state is to make it a _public static final_ field and assign it an object of anonymous subclass of GameState class.
+
+GameState anonymous subclass object declaration:
+```java
+
 ```
 
 # GameStateTimer
