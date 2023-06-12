@@ -88,14 +88,10 @@ schedule.addState(MY_OTHER_STATE);
 GameStateTimer timer = new GameStateTimer(schedule, this);
 ```
 
-# ConditionalListener
-## Info
-ConditionalListener adds a condition gate for the listener. The event will only be passed down to the handled listener if the condition is met.
+## Conditional listeners
+ConditionalListener adds a condition gate for the listener. The event will only be passed down to the handled listener if the condition is met. Both condition and listener is passed down to constructor in arguments. Declaration doesn't register the listener - htis has to be done by calling `register()` method.
 
-## Usage
-ConditionalListener object is created using a constructor that accepts 2 arguments: a `Listener` to handle and `BooleanSupplier` or `Predicate<Event>` as a condition. The handled listener is registered using `ConditionalListener.register(Plugin)` function.
-
-Declaring custom listener with static condition function:
+Declaring custom listener with static condition method:
 ```java
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -119,6 +115,6 @@ public class PlayerPickupItemListener implements Listener {
 ```
 Creating associated ConditionalListener object
 ```java
-ConditionalListener cl = new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition);
-cl.register(this); // PlayerPickupItemListener listener registration using this plugin
+ConditionalListener conditionalListener = new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition);
+conditionalListener .register(this); // PlayerPickupItemListener listener registration using this plugin
 ```
