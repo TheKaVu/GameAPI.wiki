@@ -72,7 +72,7 @@ Manual control happens by using dedicated methods:
 > **Note:** If timer runs no state (ex. if it was terminated) it stores the `GameState.EMPTY` state which simply does nothing and can be only interfeared by initializing new state.
 
 ## Scheduling
-As mentioned before, timer can be applied a schedule, which determines exact order of game states that are about to be started. Intervals between the states can be replaced with objects of `GstSchedule.AwaitState` subclass which is the state without any functionality but having a particular duration expressed in milliseconds.
+As mentioned before, timer can be applied a schedule, which determines exact order of game states that are about to be started. Intervals between the states can be replaced with objects of `GameStateTimer.Await` subclass which is the state with no functionality but particular duration expressed in milliseconds.
 
 Using schedules:
 ```java
@@ -113,8 +113,13 @@ public class PlayerPickupItemListener implements Listener {
     }
 }
 ```
-Creating associated ConditionalListener object
+Creating associated ConditionalListener object:
 ```java
 ConditionalListener conditionalListener = new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition);
 conditionalListener .register(this); // PlayerPickupItemListener listener registration using this plugin
+```
+
+If the `ConditionalListener` object reference is unnecessary the code above can be shortened to one line:
+```java
+new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition).register()
 ```
