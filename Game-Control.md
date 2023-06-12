@@ -72,7 +72,22 @@ Manual control happens by using dedicated methods:
 > **Note:** If timer runs no state (ex. if it was terminated) it stores the `GameState.EMPTY` state which simply does nothing and can be only interfeared by initializing new state.
 
 ## Scheduling
-As mentioned before, timer can be applied a schedule, which determines exact order of game states that are to 
+As mentioned before, timer can be applied a schedule, which determines exact order of game states that are about to be started. Intervals between the states can be replaced with objects of `GstSchedule.AwaitState` subclass which is the state without any functionality but having a particular duration expressed in milliseconds.
+
+Using schedules:
+```java
+// Declaring schedule
+GstSchedule schedule = gsTimer.getSchedule();
+
+// Adding schedule items
+schedule.addState(MY_STATE);
+schedule.addState(new GstSchedule.AwaitState(2000));
+schedule.addState(MY_OTHER_STATE);
+
+// Declaring new GameStateTimer with associated schedule
+GameStateTimer timer = new GameStateTimer(schedule, this);
+```
+
 # ConditionalListener
 ## Info
 ConditionalListener adds a condition gate for the listener. The event will only be passed down to the handled listener if the condition is met.
