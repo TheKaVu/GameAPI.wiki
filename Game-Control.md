@@ -119,7 +119,7 @@ ConditionalListener conditionalListener = new ConditionalListener(new PlayerPick
 conditionalListener .register(this); // PlayerPickupItemListener listener registration using this plugin
 ```
 
-If the `ConditionalListener` object reference is unnecessary the code above can be shortened to one line:
+If the `ConditionalListener` object reference is unnecessary, the code above can be shortened to one line:
 ```java
-new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition).register()
+new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition).register();
 ```
