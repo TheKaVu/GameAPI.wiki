@@ -89,7 +89,7 @@ GameStateTimer timer = new GameStateTimer(schedule, this);
 ```
 
 ## Conditional listeners
-ConditionalListener adds a condition gate for the listener. The event will only be passed down to the handled listener if the condition is met. Both condition and listener is passed down to constructor in arguments. Declaration doesn't register the listener - htis has to be done by calling `register()` method.
+`ConditionalListener` adds a condition gate for the listener. The event will only be passed down to the handled listener if the condition is met. Both condition and listener are passed down to constructor in arguments. Declaration doesn't register the listener - this has to be done by calling `register()` method.
 
 Declaring custom listener with static condition method:
 ```java
@@ -113,10 +113,10 @@ public class PlayerPickupItemListener implements Listener {
     }
 }
 ```
-Creating associated ConditionalListener object:
+Creating associated `ConditionalListener` object:
 ```java
 ConditionalListener conditionalListener = new ConditionalListener(new PlayerPickupItemListener(), PlayerPickupItemListener::condition);
-conditionalListener .register(this); // PlayerPickupItemListener listener registration using this plugin
+conditionalListener.register(this); // PlayerPickupItemListener listener registration using this plugin
 ```
 
 If the `ConditionalListener` object reference is unnecessary, the code above can be shortened to one line:
