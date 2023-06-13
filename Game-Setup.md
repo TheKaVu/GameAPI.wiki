@@ -49,7 +49,7 @@ Rules are properties that game considers as instructions to how to act in certai
 Rule<MyEnum> myRule = new Rule<>("my_rule", MyEnum.STATE_1);
 ```
 
-To store rules there is a `RuleSet` class. Its object can be stored in game manager. Moreover, it implements the `Collection` interface so can be iterated though using _foreach_ loop.
+To store rules there is a `RuleSet` class. Its object can be stored in game manager. Moreover, it implements the `Set` interface so can be iterated though using _foreach_ loop.
 
 ```java
 RuleSet ruleSet = gameManager.getRuleSet();
@@ -59,39 +59,4 @@ for(Rule<?> rule : ruleSet) {
     System.out.println(rule.getName());
 }
 ```
-
-`Rule` object can obtained from rule set by its name using `getRule()` method.
-
-## Usage
-Rule objects are declared using constructor which accepts the name and initial state.
-
-Rule object declaration:
-```java
-Rule<Rule.Basic> myRule = new Rule<>("my_rule", Rule.Basic.ON);
-```
-
-# RuleSet
-## Info
-RuleSet is a HashSet of Rule objects, used to store them in one place. It has all HashSet features, but also one for getting Rule objects by passing the name.
-
-## Usage
-RuleSet is declared easily by no-args constructor:
-```java
-RuleSet rules = new RuleSet();
-```
-
-Adding elements functions as in regular HashSet. Obtaining rule object happens by `RuleSet.getRule(String)` function:
-```java
-// Adding rule to set
-rules.add(myRule);
-// Getting rule of "my_rule" name
-myRule = rules.getRule("my_rule", Rule.Basic.class);
-```
-
-As the RuleSet is a subclass of Collection interface it can be iterated through using foreach loop:
-
-```java
-for(Rule<?> rule : rules) {
-   System.out.println(rule.getState().toString());
-}
-```
+Adding rules to the rule set is nearly the same as adding objects to the set. Although, therebl **cannot* be rules with same name in the set. This will throw an exception. `Rule` object can be also obtained from rule set by its name using `getRule()` method.
