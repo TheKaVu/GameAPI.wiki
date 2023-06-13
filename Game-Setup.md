@@ -51,6 +51,17 @@ Rule<MyEnum> myRule = new Rule<>("my_rule", MyEnum.STATE_1);
 
 To store rules there is a `RuleSet` class. Its object can be stored in game manager. Moreover, it implements the `Collection` interface so can be iterated though using _foreach_ loop.
 
+```java
+RuleSet ruleSet = gameManager.getRuleSet();
+ruleSet.add(myRule);
+
+for(Rule<?> rule : ruleSet) {
+    System.out.println(rule.getName());
+}
+```
+
+`Rule` object can obtained from rule set by its name using `getRule()` method.
+
 ## Usage
 Rule objects are declared using constructor which accepts the name and initial state.
 
