@@ -48,7 +48,7 @@ Game type contains a set of properties that can be accessed using `getProperties
 Rules are properties that game considers as instructions to how to act in certain situations. `Rule` objects are generics of _enum_ types, which forces assigned values to be constant. This API provides `BoolState` enum representing the _boolean_ value.
 
 ```java
-Rule<MyEnum> myRule = new Rule<>("my_rule", MyEnum.STATE_1);
+Rule<BoolState> myRule = new Rule<>("my_rule", BoolState.TRUE);
 ```
 
 To store rules there is a `RuleSet` class. Its object can be stored in game manager. Moreover, it implements the `Set` interface so can be iterated though using _foreach_ loop.
