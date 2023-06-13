@@ -61,4 +61,4 @@ for(Rule<?> rule : ruleSet) {
     System.out.println(rule.getName() + ": " + rule.getState());
 }
 ```
-Adding rules to the rule set is nearly the same as adding objects to the set. Although, therebl **cannot* be rules with same name in the set. This will throw an exception. `Rule` object can be also obtained from rule set by its name using `getRule()` method.
+Adding rules to the rule set is nearly the same as adding objects to the set. Although, there **cannot** be rules with same name in the set. This will throw an exception. `Rule` object can be also obtained from rule set by its name using `getRule()` method.
