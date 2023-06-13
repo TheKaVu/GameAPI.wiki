@@ -32,6 +32,8 @@ public final class MyGameEngine extends GameEngine {
 
 Game manager mainly stores other, more percise and cathegorized tools. It is created to accumulate them in one class and also predefine some if not specified in the constructor. Thus, it will be the source for other important game logic parts, as for ex.: `GameStateTimer` or `MapManager`.
 
+## Game properties
+
 Along side the game manager, game engine stores the `GameType` object. This class defines the basic properties of the game, such as name, minimum and maximum amount of players. It should be stored in GameEngine class. It functions as a set of constant and dynamic data that is meaningful for the game logic.
 
 `GameType` object is created using its constructor where the basic data is passed in arguments.
