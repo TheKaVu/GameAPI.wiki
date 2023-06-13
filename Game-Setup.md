@@ -11,13 +11,13 @@ import dev.kavu.gameapi.GameManager;
 
 public final class MyGameEngine extends GameEngine {
 
-    private final GameType gameType = new GameType("MyGame", "mygame", "mg", 4, 16);
+    private final GameType myGame = new GameType("MyGame", "mygame", "mg", 4, 16);
     
     private final GameManager gameManager = new GameManager(this);
 
     @Override
     public GameType getGameType() {
-        return gameType;
+        return myGame;
     }
 
     @Override
@@ -32,62 +32,24 @@ public final class MyGameEngine extends GameEngine {
 
 Game manager mainly stores other, more percise and cathegorized tools. It is created to accumulate them in one class and also predefine some if not specified in the constructor. Thus, it will be the source for other important game logic parts, as for ex.: `GameStateTimer` or `MapManager`.
 
-GameType class defines the basic properties of the game, such as name, minimum and maximum amount of players. It should be stored in GameEngine class. It functions as a set of constant and dynamic data that is meaningful for the game logic. 
+Along side the game manager, game engine stores the `GameType` object. This class defines the basic properties of the game, such as name, minimum and maximum amount of players. It should be stored in GameEngine class. It functions as a set of constant and dynamic data that is meaningful for the game logic.
 
-## Usage
-GameType class itself stores most basic properties, which values are specified in the constructor. Although, there are 3 easy ways to add more properties:
-1. Use `GameType.getProperties()` function to get properties where you can add new:
+`GameType` object is created using its constructor where the basic data is passed in arguments.
+
 ```java
-GameType myGameType = new GameType("MyGame", "mygame", "mg", 4, 16);
-
-myGameType.getPoperties().setProperty("property1", 6);
-myGameType.getPoperties().setProperty("property2", 1.5);
-```
-2. Make a subclass of GameType class with additional fields: [*RECOMMENDED*]
-```java
-import dev.kavu.gameapi.GameType;
-
-public class MyGameType extends GameType {
-    // Fields
-    private final int property1 = 6;
-    private final int property2 = 1.5;
-    
-    public MyGameType() {
-        super("MyGame", "mygame", "mg", 4, 16);
-    }
-
-    public int getProperty1() {
-        return property1;
-    }
-
-    public int getProperty2() {
-        return property2;
-    }
-}
-```
-3. Do both:
-```java
-import dev.kavu.gameapi.GameType;
-
-public class MyGameType extends GameType {
-    // Fields
-    private final int property1 = 6;
-    
-    public MyGameType() {
-        super("MyGame", "mygame", "mg", 4, 16);
-
-        getPoperties().setProperty("property2", 1.5);
-    }
-
-    public int getProperty1() {
-        return property1;
-    }
-}
+GameType myGame = new GameType("MyGame", "mygame", "mg", 4, 16);
 ```
 
-# Rule
-## Info
-Rule is a generic of any enumeration type. It consists of name and the state of given enumeration. Main task of rule is to signify how the game should act in certain situations.
+Game type contains a set of properties that can be accessed using `getProperties()` method. `Properties` object is serializable thus its values can be stored ex. in a file or in database.
+
+## Rules
+Rules are properties that game considers as instructions to how to act in certain situations. `Rule` objects are generics of _enum_ types, which forces assigned values to be constant.
+
+```java
+Rule<MyEnum> myRule = new Rule<>("my_rule", MyEnum.STATE_1);
+```
+
+To store rules there is a `RuleSet` class. Its object can be stored in game manager. Moreover, it implements the `Collection` interface so can be iterated though using _foreach_ loop.
 
 ## Usage
 Rule objects are declared using constructor which accepts the name and initial state.
