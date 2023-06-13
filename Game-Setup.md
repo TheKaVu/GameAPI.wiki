@@ -45,7 +45,7 @@ GameType myGame = new GameType("MyGame", "mygame", "mg", 4, 16);
 Game type contains a set of properties that can be accessed using `getProperties()` method. `Properties` object is serializable thus its values can be stored ex. in a file or in database.
 
 ## Rules
-Rules are properties that game considers as instructions to how to act in certain situations. `Rule` objects are generics of _enum_ types, which forces assigned values to be constant.
+Rules are properties that game considers as instructions to how to act in certain situations. `Rule` objects are generics of _enum_ types, which forces assigned values to be constant. This API provides `BoolState` enum representing the _boolean_ value.
 
 ```java
 Rule<MyEnum> myRule = new Rule<>("my_rule", MyEnum.STATE_1);
