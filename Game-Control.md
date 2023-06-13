@@ -32,6 +32,7 @@ public static final GameState WAITING_FOR_PLAYERS = new GameState("waiting", -1,
 
 > **Note:** This object is declared as final field of an anonymous subclass of `GameState`. It is recommended to do so, in case there is a need for special functionality.
 
+
 As can be seen, declaration above contains empty overrides of some methods provided by `GameState` class, although they aren't abstract thus their declaration is optional.
 
 Those are predefined handler methods that are called on specific action:
