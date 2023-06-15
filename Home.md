@@ -11,7 +11,11 @@ This API provides wide range of features. They are i troduced in this table:
 | Fetaure | Description |
 | ------- | ----------- |
 | Game control | Splitting game into small sections called game states. |
-| Game management | Storing related data necessary for the game. |
+| Game management | Storing and managing related data necessary for the game. |
+| ConditionalListener | Ability to bind listeners to specific conditions. |
+| Statistics | Creating, counting, storing, monitoring statistics. |
+| Areas system | Declaring areas of particular shape, sensible to player movement and presence |
+| Map management | Tools for loading, unloading and restoring server maps. |
 
 ## Let's begin!
 If you are a programmer willing to learn about how to use this API, see the sidebar and choose what you want to ponder about. There will be also step-by-step tutorial on how to setup a basic game with decent functionalities.
