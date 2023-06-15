@@ -15,9 +15,9 @@ This API provides wide range of features. They are i troduced in this table:
 | Rules | Adding rules to determine game's behaviour. |
 | ConditionalListener | Ability to bind listeners to specific conditions. |
 | Statistics | Creating, counting, storing, monitoring statistics. |
-| Areas system | Declaring areas of particular shape, sensible to player movement and presence/ |
+| Areas system | Declaring areas of particular shape, sensible to player movement and presence. |
 | Map management | Tools for loading, unloading and restoring server maps. |
-| Events | Almost every cathegory above provides new events associated with it/ |
+| Events | Almost every cathegory above provides new events associated with it. |
 
 ## Let's begin!
 If you are a programmer willing to learn about how to use this API, see the sidebar and choose what you want to ponder about. There will be also step-by-step tutorial on how to setup a basic game with decent functionalities.
