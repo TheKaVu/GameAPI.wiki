@@ -5,16 +5,13 @@ GameAPI is the Spigot-API based library that provides multiple tools for creatin
 
 ![gameapi_banner](https://github.com/TheKaVu/GameAPI/assets/130859839/b1f34733-efe7-484b-82c3-6dd7d6004a15)
 
-## API structure
-As you search through files you may realize that the API is devided into couple sections.
+## Features
+This API provides wide range of features. They are i troduced in this table:
 
-* Basic package contains main tools to manage the game flow. Its main class is `GameManager.java`, which is the tool you will always use when coding a game engine.
-
-* **.statistic**: This package provides statistic system that lets you easily store and manage local player statistics. The root for all statistics is generic `Statistic.java` interface.
-
-* **.world**: This package involves functionalities for manipulating the world and its particular areas.
-
-* **.event**: This package contains all new events provided by this API.
+| Fetaure | Description |
+| ------- | ----------- |
+| Game control | Splitting game into small sections called game states. |
+| Game management | Storing related data necessary for the game. |
 
 ## Let's begin!
 If you are a programmer willing to learn about how to use this API, see the sidebar and choose what you want to ponder about. There will be also step-by-step tutorial on how to setup a basic game with decent functionalities.
